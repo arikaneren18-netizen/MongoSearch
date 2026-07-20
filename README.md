@@ -1,14 +1,18 @@
 # MongoSearch
 
-MongoDB, Elasticsearch, ASP.NET Core ve Avalonia UI kullanılarak geliştirilmiş, yaklaşık 1 milyon ürün üzerinde hızlı arama yapabilen tam kapsamlı bir ürün arama sistemidir.
+MongoDB, Elasticsearch, ASP.NET Core ve Avalonia UI kullanılarak geliştirilmiş, yaklaşık **1 milyon ürün** üzerinde hızlı arama yapabilen tam kapsamlı bir ürün arama sistemidir.
 
-## Projenin Amacı
+---
+
+# Projenin Amacı
 
 Bu projenin amacı, büyük miktardaki ürün verisini güvenli şekilde saklamak ve kullanıcıların ürün adı, marka, kategori ve açıklama alanlarında hızlı arama yapabilmesini sağlamaktır.
 
-MongoDB ana veri deposu olarak kullanılmış, Elasticsearch ise gelişmiş ve hızlı metin araması için sisteme eklenmiştir.
+MongoDB ana veri deposu olarak kullanılmış, Elasticsearch ise yüksek performanslı metin araması için sisteme entegre edilmiştir.
 
-## Sistem Mimarisi
+---
+
+# Sistem Mimarisi
 
 ```text
 Bogus
@@ -26,7 +30,9 @@ MongoSearch.Api
 MongoSearch.Desktop
 ```
 
-## Kullanılan Teknolojiler
+---
+
+# Kullanılan Teknolojiler
 
 - C#
 - .NET
@@ -42,7 +48,9 @@ MongoSearch.Desktop
 - Git
 - GitHub
 
-## Proje Yapısı
+---
+
+# Proje Yapısı
 
 ```text
 MongoSearch.Models
@@ -60,110 +68,142 @@ MongoSearch.Desktop
 
 ### MongoSearch.Data
 
-MongoDB bağlantısını ve ürün koleksiyonuna erişimi yönetir.
+MongoDB bağlantısını ve veri erişimini yönetir.
 
 ### MongoSearch.Seeder
 
-Bogus kullanarak sahte ürün verileri oluşturur ve MongoDB'ye kaydeder.
+Bogus kullanarak yaklaşık 1 milyon sahte ürün üretir ve MongoDB'ye kaydeder.
 
 ### MongoSearch.Indexer
 
-MongoDB'deki ürünleri Elasticsearch'e aktarır.
+MongoDB'deki ürünleri Elasticsearch indeksine aktarır.
 
 ### MongoSearch.Elastic
 
-Elasticsearch üzerinde arama yapan servis katmanını içerir.
+Elasticsearch sorgularını gerçekleştiren servis katmanıdır.
 
 ### MongoSearch.Api
 
-Masaüstü uygulamasından gelen arama isteklerini karşılayan REST API katmanıdır.
+Desktop uygulamasından gelen istekleri karşılayan REST API katmanıdır.
 
 ### MongoSearch.Desktop
 
-Avalonia UI ile geliştirilmiş masaüstü kullanıcı arayüzüdür.
+Avalonia UI kullanılarak geliştirilen masaüstü kullanıcı arayüzüdür.
 
-## Özellikler
+---
+
+# Özellikler
 
 - Yaklaşık 1 milyon ürün kaydı
-- Bogus ile otomatik test verisi üretimi
-- MongoDB üzerinde veri saklama
-- Elasticsearch ile hızlı metin araması
+- Bogus ile otomatik veri üretimi
+- MongoDB veri tabanı
+- Elasticsearch tam metin araması
 - Ürün adı, marka, kategori ve açıklama alanlarında arama
-- REST API desteği
-- Sayfalama
-- Modern koyu temalı masaüstü arayüzü
-- Docker tabanlı servis yönetimi
-- Katmanlı proje mimarisi
+- REST API
+- Sayfalama desteği
+- Modern koyu tema
+- Docker desteği
+- Katmanlı mimari
 
-## Arama Endpoint'i
+---
+
+# 📷 Uygulama Görüntüleri
+
+## Ana Ekran
+
+![Ana Ekran](screenshots/home.jpeg)
+
+---
+
+## "computer" Arama Sonucu
+
+![Arama Sonucu](screenshots/search-computer.jpeg)
+
+---
+
+## Sayfalama
+
+![Sayfalama](screenshots/pagination.jpeg)
+
+---
+
+# Arama Endpoint'i
 
 ```http
 GET /search?text=computer&page=1&pageSize=50
 ```
 
-Örnek yerel adres:
+Yerel adres:
 
 ```text
 http://localhost:5157/search?text=computer&page=1&pageSize=50
 ```
 
-## Elasticsearch Arama Alanları
+---
 
-Arama işlemi şu alanlarda yapılmaktadır:
+# Elasticsearch Arama Alanları
+
+Arama aşağıdaki alanlarda yapılmaktadır.
 
 - ProductName
 - Brand
 - Category
 - Description
 
-## Sayfalama
+---
 
-Sayfalama şu formülle hesaplanmaktadır:
+# Sayfalama
 
 ```text
 from = (page - 1) × pageSize
 ```
 
-Örneğin:
+Örnek:
 
 ```text
-Sayfa 1 → 0. kayıttan başlar
-Sayfa 2 → 50. kayıttan başlar
-Sayfa 3 → 100. kayıttan başlar
+Sayfa 1 → 0
+Sayfa 2 → 50
+Sayfa 3 → 100
 ```
 
-## Projeyi Çalıştırma
+---
 
-Öncelikle Docker servislerini başlatın:
+# Projeyi Çalıştırma
+
+Önce Docker servislerini başlatın.
 
 ```bash
 docker compose up -d
 ```
 
-API projesini çalıştırın:
+API'yi çalıştırın.
 
 ```bash
 dotnet run --project MongoSearch.Api
 ```
 
-Başka bir terminal açarak masaüstü uygulamasını çalıştırın:
+Desktop uygulamasını çalıştırın.
 
 ```bash
 dotnet run --project MongoSearch.Desktop
 ```
 
-## Kullanılan Servis Adresleri
+---
+
+# Servis Adresleri
 
 ```text
-MongoDB:        mongodb://localhost:27017
-Elasticsearch:  http://localhost:9200
-Kibana:         http://localhost:5601
-Web API:        http://localhost:5157
+MongoDB        : mongodb://localhost:27017
+Elasticsearch  : http://localhost:9200
+Kibana         : http://localhost:5601
+Web API        : http://localhost:5157
 ```
 
-## Elasticsearch Kayıt Sayısı
+---
 
-Kibana Dev Tools üzerinden aşağıdaki sorgu ile kontrol edilmiştir:
+# Elasticsearch Kontrolü
+
+Kibana Dev Tools üzerinden:
 
 ```http
 GET products/_count
@@ -175,31 +215,35 @@ Sonuç:
 1.000.000 ürün
 ```
 
-## Öğrenilen Konular
+---
 
-Bu proje kapsamında aşağıdaki konularda uygulamalı deneyim kazanılmıştır:
+# Bu Projede Kazandığım Deneyimler
 
 - Katmanlı mimari
 - MongoDB
 - Elasticsearch
-- Bulk indexing
-- Batch işlemleri
-- Cursor kullanımı
+- Bulk Indexing
 - REST API geliştirme
+- Minimal API
 - Asenkron programlama
-- HttpClient
+- HttpClient kullanımı
 - JSON veri aktarımı
 - Avalonia UI
-- Data binding
-- ReflectionBinding
 - DataGrid
+- Reflection Binding
 - Sayfalama
-- Docker servisleri
-- Git ve GitHub
+- Docker
+- Git
+- GitHub
 
-## Geliştirici
+---
 
-Eren Arıkan
+# Geliştirici
 
-GitHub:  
+**Eren Arıkan**
+
+Bilgisayar Mühendisliği Öğrencisi
+
+GitHub:
+
 https://github.com/arikaneren18-netizen
